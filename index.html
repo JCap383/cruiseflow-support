@@ -232,7 +232,6 @@
       <li><a href="#airdrop">AirDrop Sync Files</a></li>
       <li><a href="#backup-restore">Backup &amp; Restore</a></li>
       <li><a href="#themes">Themes &amp; Appearance</a></li>
-      <li><a href="#concierge">AI Concierge (Optional)</a></li>
       <li><a href="#offline">Offline Use</a></li>
       <li><a href="#privacy-data">Privacy &amp; Data</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
@@ -684,7 +683,7 @@
 
     <h3 class="subhead">What doesn't</h3>
     <ul>
-      <li>App settings (theme, AI key) — those stay local per device</li>
+      <li>App settings (theme) — those stay local per device</li>
       <li>Daily bulletin photos — local only by design (they're large and ephemeral)</li>
     </ul>
 
@@ -755,22 +754,6 @@
     <p>The app respects iOS accessibility settings — Reduce Motion disables decorative animations, Reduce Transparency removes the blurry sticky headers, and dynamic-type scales most labels.</p>
   </section>
 
-  <section id="concierge">
-    <h2>AI Concierge (Optional)</h2>
-    <p>CruiseFlow has an optional chat assistant that can answer questions about your itinerary, suggest activities for sea days, or help you write a packing list. It uses Google Gemini and requires your own API key.</p>
-
-    <h3 class="subhead">Setup</h3>
-    <ol class="steps">
-      <li>Go to <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and review Google's current terms, eligibility, and pricing before creating an API key.</li>
-      <li>In CruiseFlow: <span class="path">Settings → Gemini API key → Save</span>.</li>
-      <li>The Concierge chat tab appears in the More menu.</li>
-    </ol>
-
-    <h3 class="subhead">Privacy</h3>
-    <p>The key is stored on your device and sent to Google to authenticate AI requests. Concierge sends your chat and relevant cruise context, including family names, child labels, event details, and shortened notes. With a key configured, the past-cruise Home view can automatically send cruise summaries to generate a Memory Highlight. Read the <a href="privacy.html">Privacy Policy</a> and Google's terms before enabling AI. Remove the key in Settings to stop future AI requests.</p>
-    <p>If you don't set up a key, the AI Concierge is hidden and you'll never see anything related to it.</p>
-  </section>
-
   <section id="offline">
     <h2>Offline Use</h2>
     <p>CruiseFlow is built for cruise Wi-Fi reality. Everything works offline:</p>
@@ -789,9 +772,8 @@
       <li><strong>No accounts.</strong> CruiseFlow doesn't have a sign-up flow, password, or user database.</li>
       <li><strong>No tracking.</strong> No analytics SDKs, no advertising IDs, no third-party trackers.</li>
       <li><strong>No ads.</strong> Ever.</li>
-      <li><strong>Core planning data stays on your device</strong> unless you enable iCloud sync, export/share it, or enable AI features that send context to Google.</li>
+      <li><strong>Core planning data stays on your device</strong> unless you enable iCloud sync or export/share it.</li>
       <li><strong>Email parsing happens on-device.</strong> Pasted booking emails never leave the phone.</li>
-      <li><strong>The AI Concierge is opt-in</strong> and uses your own Google Gemini key when enabled.</li>
     </ul>
     <p>For the full privacy policy, see <a href="privacy.html">Privacy Policy</a>.</p>
   </section>
@@ -825,7 +807,7 @@
       <dd>Yes! All your data is stored on your device. You can view your schedule, add photos, and write journal entries without an internet connection — perfect for days at sea.</dd>
 
       <dt>Is CruiseFlow free?</dt>
-      <dd>Yes — the app is free with no ads and no in-app purchases. You bring your own Google Gemini API key if you want the optional AI Concierge.</dd>
+      <dd>Yes — the app is free with no ads and no in-app purchases.</dd>
 
       <dt>How do I back up my data?</dt>
       <dd>Go to Settings and tap "Export Backup." This saves all your cruises, events, family members, and photos as a file you can restore later from the same screen.</dd>
@@ -865,9 +847,6 @@
 
       <dt>I deleted a cruise by accident — can I recover it?</dt>
       <dd>If you have a recent backup file or iCloud sync turned on, yes. Without either, no — deletes are immediate and permanent.</dd>
-
-      <dt>Does the AI Concierge see my data?</dt>
-      <dd>When you ask Concierge a question, it sends your chat and relevant planner context to Google. With a key configured, Memory Highlights can also send cruise summaries automatically when the past-cruise Home view opens. See our <a href="privacy.html">Privacy Policy</a> for the fields sent and Google's handling of them.</dd>
 
       <dt>Can I print or PDF my itinerary?</dt>
       <dd>Yes — open the cruise on the home screen, tap the share icon, and pick "Save as PDF" or print. The recap player also exports as a video.</dd>
