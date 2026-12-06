@@ -398,13 +398,8 @@
   </section>
 
   <section id="reminders">
-    <h2>Smart Reminders</h2>
-    <p>Each event can have a notification that fires before it starts. On the Time tab, choose <strong>None</strong>, <strong>15 minutes</strong>, <strong>30 minutes</strong>, <strong>1 hour</strong>, or <strong>1 day</strong> before.</p>
-    <ul>
-      <li>On iPhone, you'll be asked for notification permission the first time you set a reminder</li>
-      <li>Reminders fire from the device — they work without internet (cruise Wi-Fi friendly)</li>
-      <li>If you change an event's time after setting a reminder, the notification re-schedules automatically</li>
-    </ul>
+    <h2>In-App Reminders</h2>
+    <p>Choose an event reminder in its Time settings. Reminders appear while CruiseFlow is open and can work offline. This version does not schedule background or lock-screen system notifications; use a separate alarm for a critical departure or all-aboard time.</p>
   </section>
 
   <section id="day-names">
@@ -469,7 +464,7 @@
 
   <section id="documents">
     <h2>Documents Vault</h2>
-    <p>A private, encrypted spot for the travel docs you'll actually need at the pier. Find it at <span class="path">More → Documents</span>.</p>
+    <p>A place to organize the travel documents you'll need at the pier. Find it at <span class="path">More → Documents</span>.</p>
 
     <h3 class="subhead">What to keep here</h3>
     <ul>
@@ -498,7 +493,7 @@
     </ul>
 
     <h3 class="subhead">Privacy</h3>
-    <p>Files are stored encrypted on your device and synced privately through your iCloud (if you're signed in). Other apps cannot see them, and they're inaccessible while your device is locked.</p>
+    <p>Documents are stored with the app's data. Optional sync and export features can create additional copies. Use your device passcode and share files only with intended recipients.</p>
   </section>
 
   <section id="notes">
@@ -683,7 +678,7 @@
       <li>Family members</li>
       <li>Ducks</li>
       <li>Pre-cruise checklist items</li>
-      <li>Documents (encrypted)</li>
+      <li>Documents</li>
       <li>Trip notes and day labels</li>
     </ul>
 
@@ -762,17 +757,17 @@
 
   <section id="concierge">
     <h2>AI Concierge (Optional)</h2>
-    <p>CruiseFlow has an optional chat assistant that can answer questions about your itinerary, suggest activities for sea days, or help you write a packing list. It uses Google Gemini and requires your own free API key.</p>
+    <p>CruiseFlow has an optional chat assistant that can answer questions about your itinerary, suggest activities for sea days, or help you write a packing list. It uses Google Gemini and requires your own API key.</p>
 
     <h3 class="subhead">Setup</h3>
     <ol class="steps">
-      <li>Go to <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and create an API key (free tier is plenty for personal use).</li>
+      <li>Go to <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and review Google's current terms, eligibility, and pricing before creating an API key.</li>
       <li>In CruiseFlow: <span class="path">Settings → Gemini API key → Save</span>.</li>
       <li>The Concierge chat tab appears in the More menu.</li>
     </ol>
 
     <h3 class="subhead">Privacy</h3>
-    <p>The key is stored only on your device. When you ask the concierge a question, your prompt and a small slice of relevant cruise context are sent directly to Google's Gemini API — not through CruiseFlow's servers.</p>
+    <p>The key is stored on your device and sent to Google to authenticate AI requests. Concierge sends your chat and relevant cruise context, including family names, child labels, event details, and shortened notes. With a key configured, the past-cruise Home view can automatically send cruise summaries to generate a Memory Highlight. Read the <a href="privacy.html">Privacy Policy</a> and Google's terms before enabling AI. Remove the key in Settings to stop future AI requests.</p>
     <p>If you don't set up a key, the AI Concierge is hidden and you'll never see anything related to it.</p>
   </section>
 
@@ -794,7 +789,7 @@
       <li><strong>No accounts.</strong> CruiseFlow doesn't have a sign-up flow, password, or user database.</li>
       <li><strong>No tracking.</strong> No analytics SDKs, no advertising IDs, no third-party trackers.</li>
       <li><strong>No ads.</strong> Ever.</li>
-      <li><strong>Your data stays on your device</strong> unless you explicitly export it, share it, or sync it through your own iCloud.</li>
+      <li><strong>Core planning data stays on your device</strong> unless you enable iCloud sync, export/share it, or enable AI features that send context to Google.</li>
       <li><strong>Email parsing happens on-device.</strong> Pasted booking emails never leave the phone.</li>
       <li><strong>The AI Concierge is opt-in</strong> and uses your own Google Gemini key when enabled.</li>
     </ul>
@@ -807,12 +802,8 @@
     <h3 class="subhead">"Can't import this email" warning</h3>
     <p>The email format isn't one CruiseFlow recognizes yet. Tap <strong>Set up cruise manually</strong>, then send the email subject line to <a href="mailto:cruiseflow.app@gmail.com">support</a> so we can add a parser.</p>
 
-    <h3 class="subhead">Reminders not firing</h3>
-    <ul>
-      <li>Check <span class="path">iOS Settings → Notifications → CruiseFlow</span> and make sure notifications are allowed</li>
-      <li>Verify <strong>Time Sensitive</strong> is on if you want full-screen alerts</li>
-      <li>Make sure the device's clock is accurate (Settings → General → Date &amp; Time)</li>
-    </ul>
+    <h3 class="subhead">Reminders not appearing</h3>
+    <p>Keep CruiseFlow open and check the event's reminder setting and your confirmed ship-clock setting. This version uses in-app reminders, not background system notifications.</p>
 
     <h3 class="subhead">Photos taking up too much space</h3>
     <p>CruiseFlow compresses photos to ~1200px and ~70% JPEG quality on capture. Open the Memories tab, sort by photo count per event, and delete events or individual photos you no longer need. Photos in deleted events are removed from disk immediately.</p>
@@ -834,7 +825,7 @@
       <dd>Yes! All your data is stored on your device. You can view your schedule, add photos, and write journal entries without an internet connection — perfect for days at sea.</dd>
 
       <dt>Is CruiseFlow free?</dt>
-      <dd>Yes — the app is free with no ads and no in-app purchases. You bring your own free Google Gemini API key if you want the optional AI Concierge.</dd>
+      <dd>Yes — the app is free with no ads and no in-app purchases. You bring your own Google Gemini API key if you want the optional AI Concierge.</dd>
 
       <dt>How do I back up my data?</dt>
       <dd>Go to Settings and tap "Export Backup." This saves all your cruises, events, family members, and photos as a file you can restore later from the same screen.</dd>
@@ -858,13 +849,13 @@
       <dd>Yes! CruiseFlow uses iCloud sync groups to keep multiple devices in sync. See the <a href="#sync-groups">iCloud Sync Setup</a> section for step-by-step instructions.</dd>
 
       <dt>Can my family share the same cruise?</dt>
-      <dd>Yes — anyone signed into the same iCloud account (such as Family Sharing members who share an Apple ID for the app) can join the same sync group and see all cruise data. Each device must have CruiseFlow installed and iCloud enabled. For travel partners on a different Apple ID, use <a href="#airdrop">AirDrop sync files</a> instead.</dd>
+      <dd>Your own devices signed into the same Apple Account can join the same sync group. Apple Family Sharing does not connect separate Apple Accounts to a CruiseFlow sync group. For family or travel partners using a different Apple Account, use <a href="#airdrop">AirDrop sync files</a> instead.</dd>
 
       <dt>Does it work on Android?</dt>
       <dd>Not yet. CruiseFlow currently ships as a Progressive Web App in any modern browser and as a native iOS app. An Android build is on the roadmap.</dd>
 
       <dt>What ships are supported?</dt>
-      <dd>The venue catalog covers most current ships across Norwegian, Royal Caribbean, Carnival, Disney, Celebrity, Princess, MSC, Virgin Voyages, and others. Even on a ship not in the catalog, you can type any venue name by hand.</dd>
+      <dd>The venue catalog includes 95 ships across Norwegian, Royal Caribbean, Carnival, Disney, Celebrity, Princess, MSC, and Virgin Voyages. Norwegian Encore also has bundled offline deck diagrams. Even on a ship not in the catalog, you can type any venue name by hand.</dd>
 
       <dt>What if I cruise with someone on a different iPhone account?</dt>
       <dd>Use AirDrop sync files — see <a href="#airdrop">AirDrop Sync Files</a>.</dd>
@@ -876,7 +867,7 @@
       <dd>If you have a recent backup file or iCloud sync turned on, yes. Without either, no — deletes are immediate and permanent.</dd>
 
       <dt>Does the AI Concierge see my data?</dt>
-      <dd>Only when you ask it a question. CruiseFlow sends the relevant slice of your itinerary along with your prompt to Google's Gemini API. The transcript isn't stored on any server we control.</dd>
+      <dd>When you ask Concierge a question, it sends your chat and relevant planner context to Google. With a key configured, Memory Highlights can also send cruise summaries automatically when the past-cruise Home view opens. See our <a href="privacy.html">Privacy Policy</a> for the fields sent and Google's handling of them.</dd>
 
       <dt>Can I print or PDF my itinerary?</dt>
       <dd>Yes — open the cruise on the home screen, tap the share icon, and pick "Save as PDF" or print. The recap player also exports as a video.</dd>
