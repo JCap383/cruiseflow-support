@@ -2,879 +2,504 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CruiseFlow — App Support</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CruiseFlow Support — Daily scans, family sync and trip planning</title>
+  <meta name="description" content="Learn how to scan a cruise Daily, find kids’ club hours, share schedules and photos offline, save backups and contact CruiseFlow support.">
   <style>
     :root {
-      --blue: #0ea5e9;
-      --blue-dark: #0284c7;
-      --gray-50: #f8fafc;
-      --gray-100: #f1f5f9;
-      --gray-200: #e2e8f0;
-      --gray-600: #475569;
-      --gray-700: #334155;
-      --gray-900: #0f172a;
+      color-scheme: light dark;
+      --sea: #006486;
+      --ink: #101e34;
+      --copy: #394c60;
+      --page: #f3f6fa;
+      --paper: #fff;
+      --line: #d9e3ec;
+      --tint: #eaf6fc;
     }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --sea: #80daf8;
+        --ink: #f3f8ff;
+        --copy: #c6d6e6;
+        --page: #0d1521;
+        --paper: #172331;
+        --line: #304357;
+        --tint: #163647;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: var(--gray-700);
-      background: var(--gray-50);
-      line-height: 1.6;
+      margin: 0;
+      font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--copy);
+      background: var(--page);
+      overflow-wrap: anywhere;
     }
-
-    html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
-
-    header {
-      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-      color: #fff;
-      padding: 3rem 1.5rem;
-      text-align: center;
+    header { background: linear-gradient(115deg, #074467, #006b80); color: white; }
+    .wrap, main, footer { width: min(47rem, 92%); margin: auto; }
+    .wrap { padding: 2rem 0 3.5rem; }
+    .brand { display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; font-weight: 700; }
+    .brand a { margin-left: auto; color: white; font-size: .94rem; padding: .65rem 0; }
+    h1, h2, h3 { line-height: 1.23; margin: 0; text-wrap: balance; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); letter-spacing: -.035em; margin-top: .6rem; }
+    h2, h3, strong, dt { color: var(--ink); }
+    h2 { font-size: 1.4rem; letter-spacing: -.02em; }
+    h3 { font-size: 1.07rem; margin-top: 1.4rem; }
+    p, ul, ol, dl { margin: .8rem 0 0; }
+    ol, ul { padding-left: 1.5rem; }
+    li { padding-left: .25rem; margin-top: .58rem; }
+    li::marker { color: var(--sea); font-weight: 700; }
+    dt { margin: 1.2rem 0 .25rem; font-weight: 700; }
+    dd { margin: 0; }
+    a { color: var(--sea); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .16em; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    section, details, .quick {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: clamp(1.1rem, 4vw, 1.75rem);
+      margin-bottom: 1rem;
     }
-
-    header h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    header p {
-      font-size: 1.1rem;
-      opacity: 0.9;
-    }
-
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem 4rem;
-    }
-
-    section {
-      background: #fff;
-      border-radius: 12px;
-      padding: 1.75rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-      scroll-margin-top: 1rem;
-    }
-
-    section h2 {
-      font-size: 1.25rem;
-      color: var(--gray-900);
-      margin-bottom: 0.75rem;
-    }
-
-    section p, section li {
-      color: var(--gray-600);
-      margin-bottom: 0.5rem;
-    }
-
-    section ul { padding-left: 1.25rem; }
-    section li { margin-bottom: 0.4rem; }
-
-    a { color: var(--blue-dark); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .contact-link {
-      display: inline-block;
-      margin-top: 0.75rem;
-      padding: 0.6rem 1.5rem;
-      background: var(--blue);
-      color: #fff;
-      border-radius: 8px;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-    .contact-link:hover { background: var(--blue-dark); text-decoration: none; }
-
-    .faq dt { font-weight: 600; color: var(--gray-900); margin-top: 1rem; }
-    .faq dt:first-child { margin-top: 0; }
-    .faq dd { color: var(--gray-600); margin-bottom: 0.75rem; }
-
-    .steps {
-      counter-reset: step;
-      list-style: none;
-      padding-left: 0;
-    }
-    .steps li {
-      counter-increment: step;
-      position: relative;
-      padding-left: 2.5rem;
-      margin-bottom: 0.85rem;
-    }
-    .steps li::before {
-      content: counter(step);
-      position: absolute;
-      left: 0; top: 0;
-      width: 1.75rem;
-      height: 1.75rem;
-      background: var(--blue);
-      color: #fff;
-      border-radius: 50%;
-      font-weight: 600;
-      font-size: 0.85rem;
+    section:target { border-color: var(--sea); }
+    .quick, .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+    .quick { margin-top: -2rem; padding: .85rem; box-shadow: 0 6px 22px #0a24460a; }
+    .quick a {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: .25rem;
+      line-height: 1.3;
+      background: var(--tint);
+      padding: .9rem;
+      border-radius: .6rem;
+      font-weight: 650;
+      text-decoration: none;
     }
-
-    .callout {
-      background: var(--gray-100);
-      border-left: 3px solid var(--blue);
-      padding: 0.75rem 1rem;
-      border-radius: 6px;
-      margin: 1rem 0;
-      font-size: 0.95rem;
+    .quick a::after { content: "›"; font-size: 1.35rem; line-height: 1; }
+    .quick a:hover { text-decoration: underline; }
+    details { padding-block: .45rem; }
+    summary { cursor: pointer; font-weight: 650; color: var(--ink); padding: .65rem 0; }
+    .grid { padding-bottom: .8rem; }
+    .grid a, .back { display: block; padding: .58rem 0; }
+    .back { width: fit-content; margin-top: .75rem; font-size: .93rem; }
+    .callout { background: var(--tint); border-left: .2rem solid var(--sea); padding: .85rem 1rem; border-radius: .35rem; margin-top: 1rem; }
+    .contact-link { display: inline-block; padding: .8rem 1.2rem; margin-top: .85rem; background: var(--sea); color: var(--paper); font-weight: 650; border-radius: .55rem; text-decoration: none; }
+    .contact-link:focus-visible { outline-color: var(--sea); }
+    footer { text-align: center; padding: .5rem 0 2rem; font-size: .9rem; }
+    @media (max-width: 36rem) {
+      .wrap { padding-top: .85rem; }
+      .grid { grid-template-columns: 1fr; }
+      .quick { font-size: .96rem; padding: .6rem; gap: .45rem; }
+      .quick a { padding: .8rem .65rem; }
     }
-
-    .subhead {
-      font-size: 1rem;
-      color: var(--gray-900);
-      font-weight: 600;
-      margin-top: 1.25rem;
-      margin-bottom: 0.5rem;
+    @media (max-width: 22rem) {
+      .quick { grid-template-columns: 1fr; }
     }
-
-    .toc { padding: 1.5rem 1.75rem; }
-    .toc h2 { margin-bottom: 0.5rem; }
-    .toc ol {
-      column-count: 2;
-      column-gap: 1.5rem;
-      padding-left: 1.25rem;
-      font-size: 0.95rem;
-    }
-    @media (max-width: 540px) { .toc ol { column-count: 1; } }
-    .toc li { padding: 0.15rem 0; break-inside: avoid; margin-bottom: 0.1rem; }
-
-    .example {
-      background: var(--gray-100);
-      border-radius: 6px;
-      padding: 0.75rem 1rem;
-      margin: 0.75rem 0;
-      font-size: 0.95rem;
-    }
-    .example .label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--blue-dark);
-      margin-bottom: 0.25rem;
-    }
-
-    .path {
-      display: inline-block;
-      background: var(--gray-100);
-      padding: 0.05em 0.4em;
-      border-radius: 4px;
-      font-size: 0.92em;
-      color: var(--gray-900);
-      font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      color: var(--gray-600);
-      font-size: 0.85rem;
-    }
-    footer a { color: var(--gray-600); text-decoration: underline; }
   </style>
 </head>
 <body>
-
-<header>
-  <h1>CruiseFlow</h1>
-  <p>Your family cruise companion</p>
+<header id="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="5" r="3"/><path d="M12 8v14M3 13h3m-3 0a9 9 0 0 0 18 0h-3"/>
+      </svg>
+      CruiseFlow
+      <a href="#contact">Contact support</a>
+    </div>
+    <h1>How can we help?</h1>
+  </div>
 </header>
-
 <main>
+  <nav class="quick" aria-label="Popular help topics">
+    <a href="#daily-bulletin">Scan a Daily</a>
+    <a href="#activities">Add activities</a>
+    <a href="#venue-hours">Venue hours</a>
+    <a href="#family-sync">Sync with family</a>
+    <a href="#backup-restore">Save a backup</a>
+    <a href="#troubleshooting">Troubleshoot</a>
+  </nav>
+  <details id="toc">
+    <summary>Browse all help topics</summary>
+    <nav class="grid" aria-label="All help topics">
+      <div>
+        <h3>On board</h3>
+        <a href="#daily-bulletin">Scan a Daily, front to back</a>
+        <a href="#activities">Choose activities and people</a>
+        <a href="#venue-hours">Check venue hours and kids’ clubs</a>
+        <a href="#ship-time">Port times and the ship clock</a>
+        <a href="#schedule">Read your daily schedule</a>
+        <a href="#events">Add or edit an event</a>
+        <a href="#venue-picker">Find a venue or deck</a>
+        <a href="#reminders">Reminders and the Lock Screen</a>
+        <a href="#shortcuts">Ask Siri or use Shortcuts</a>
+      </div>
+      <div>
+        <h3>With your family</h3>
+        <a href="#family-sync">Sync two phones and their photos</a>
+        <a href="#airdrop">Send a copy with AirDrop</a>
+        <a href="#family">Add family members</a>
+        <a href="#by-person">See plans by person</a>
+        <a href="#sync-groups">Use iCloud on your own devices</a>
+      </div>
+      <div>
+        <h3>Planning a trip</h3>
+        <a href="#getting-started">Get started</a>
+        <a href="#email-import">Import a booking email</a>
+        <a href="#home-screen">Find your way around</a>
+        <a href="#day-names">Change the name of a day</a>
+        <a href="#travel-days">Plan travel days</a>
+        <a href="#categories">Event categories</a>
+        <a href="#checklist">Pre-cruise checklist</a>
+        <a href="#documents">Save travel documents</a>
+        <a href="#notes">Trip notes</a>
+        <a href="#multi-cruise">Plan more than one cruise</a>
+      </div>
+      <div>
+        <h3>Photos and memories</h3>
+        <a href="#memories">Photos and memories</a>
+        <a href="#recap">Relive your cruise</a>
+        <a href="#duck-hunt">Log a duck find</a>
+      </div>
+      <div>
+        <h3>Settings and help</h3>
+        <a href="#backup-restore">Save or restore a backup</a>
+        <a href="#themes">Change the theme</a>
+        <a href="#offline">Use CruiseFlow offline</a>
+        <a href="#privacy-data">Privacy and your data</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#faq">Frequently asked questions</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#contact">Contact support</a>
+      </div>
+    </nav>
+  </details>
 
-  <section>
-    <h2>About CruiseFlow</h2>
-    <p>CruiseFlow helps families plan, experience, and relive their cruise vacations. Import a booking email, build a day-by-day schedule, keep travel documents in one secure spot, capture every memory with photos, and stay in sync with your family — all offline-first so cruise Wi-Fi can't slow you down.</p>
-  </section>
-
-  <section>
-    <h2>Contact Support</h2>
-    <p>Having trouble or have a question? We're happy to help.</p>
-    <a class="contact-link" href="mailto:cruiseflow.app@gmail.com">Email Us</a>
-    <p style="margin-top: 0.75rem; font-size: 0.9rem;">We typically respond within 24 hours.</p>
-  </section>
-
-  <section class="toc" id="toc">
-    <h2>Table of Contents</h2>
-    <ol>
-      <li><a href="#getting-started">Getting Started</a></li>
-      <li><a href="#email-import">Importing from a Booking Email</a></li>
-      <li><a href="#home-screen">The Home Screen</a></li>
-      <li><a href="#schedule">Daily Schedule</a></li>
-      <li><a href="#events">Adding &amp; Editing Events</a></li>
-      <li><a href="#categories">Event Categories</a></li>
-      <li><a href="#venue-picker">Ship-Aware Venue Picker</a></li>
-      <li><a href="#reminders">Smart Reminders</a></li>
-      <li><a href="#day-names">Day Names &amp; Port Labels</a></li>
-      <li><a href="#travel-days">Pre &amp; Post-Cruise Travel Days</a></li>
-      <li><a href="#checklist">Pre-Cruise Checklist</a></li>
-      <li><a href="#documents">Documents Vault</a></li>
-      <li><a href="#notes">Trip Notes</a></li>
-      <li><a href="#family">Family Members</a></li>
-      <li><a href="#by-person">By-Person Schedule View</a></li>
-      <li><a href="#memories">Memories &amp; Photos</a></li>
-      <li><a href="#daily-bulletin">Daily Bulletin Photos</a></li>
-      <li><a href="#recap">Cruise Recap (Stories)</a></li>
-      <li><a href="#duck-hunt">Duck Hunt</a></li>
-      <li><a href="#multi-cruise">Multiple Cruises</a></li>
-      <li><a href="#sync-groups">iCloud Sync Setup</a></li>
-      <li><a href="#airdrop">AirDrop Sync Files</a></li>
-      <li><a href="#backup-restore">Backup &amp; Restore</a></li>
-      <li><a href="#themes">Themes &amp; Appearance</a></li>
-      <li><a href="#offline">Offline Use</a></li>
-      <li><a href="#privacy-data">Privacy &amp; Data</a></li>
-      <li><a href="#troubleshooting">Troubleshooting</a></li>
-      <li><a href="#faq">Frequently Asked Questions</a></li>
-      <li><a href="#requirements">Requirements</a></li>
-    </ol>
-  </section>
-
-  <section id="getting-started">
-    <h2>Getting Started</h2>
-    <p>The first time you open CruiseFlow you'll see a welcome screen with three options:</p>
-    <ul>
-      <li><strong>Plan My Cruise</strong> — set up a brand-new cruise from scratch</li>
-      <li><strong>Try a Demo First</strong> — explore the app pre-filled with a sample Caribbean cruise</li>
-      <li><strong>Restore backup</strong> or <strong>Receive sync</strong> (small links at the bottom) — import existing data from a backup file or a sync file someone shared with you</li>
-    </ul>
-    <p>Tap <strong>Plan My Cruise</strong> and you'll move through three steps: a quick welcome, your trip details (cruise name, ship, start and end dates), and finally adding the family members travelling with you.</p>
-    <div class="callout">
-      <strong>Tip:</strong> If you have a booking confirmation email handy, look for the blue "Have a booking email?" card on the cruise-details step. Tapping it skips most of the manual entry — see the next section.
-    </div>
-  </section>
-
-  <section id="email-import">
-    <h2>Importing from a Booking Email</h2>
-    <p>CruiseFlow can read your cruise-line confirmation email and auto-fill almost everything for you.</p>
-
-    <h3 class="subhead">Where to find it</h3>
-    <ul>
-      <li>The new-cruise screen has a blue <strong>"Have a booking email?"</strong> card at the top</li>
-      <li><span class="path">Settings → Import from email</span></li>
-    </ul>
-
-    <h3 class="subhead">How to use it</h3>
+  <section id="daily-bulletin">
+    <h2>Scan a Daily, front to back</h2>
+    <p>On iPhone, start with either side of the Freestyle Daily. You can use the camera or photos you already took. Scanning works offline.</p>
     <ol class="steps">
-      <li>Open your booking confirmation email in Mail (or anywhere you can copy text).</li>
-      <li>Select all of the email body and copy it.</li>
-      <li>Switch to CruiseFlow and tap <strong>Paste from clipboard</strong>, or paste the text into the textarea manually and tap <strong>Extract details</strong>.</li>
-      <li>Review the extracted details. Anything we couldn't find shows a yellow warning icon and you can fill it in by hand.</li>
-      <li>Tap <strong>Add to my trips</strong> to save.</li>
+      <li>Open <strong>Schedule</strong> and pick the day printed on the bulletin. If you’re planning tonight for tomorrow, move ahead one day.</li>
+      <li>Tap <strong>Find activities</strong>, then <strong>Take photo</strong> or <strong>Choose photo</strong>. Hold the page flat and fit the headings, times and venues in the frame. The scan starts automatically.</li>
+      <li>Tap <strong>Take back photo</strong> for the other side, then <strong>Take page 3</strong> for an insert. Stop after any page. Each new page keeps your earlier choices. Tap a thumbnail to zoom in.</li>
+      <li>Tap <strong>Add</strong> beside an activity to put it on your CruiseFlow schedule. To pick who’s going first, tap <strong>People</strong>. Use <strong>Undo</strong> to remove your latest additions if you haven’t edited them.</li>
     </ol>
-
-    <h3 class="subhead">What it extracts</h3>
-    <ul>
-      <li>Cruise name, ship, start and end dates</li>
-      <li>Stateroom number, dining time, confirmation number — saved as <a href="#notes">trip notes</a></li>
-      <li>The full day-by-day itinerary, with port names already filled in (Cozumel, Sea Day, Castaway Cay, etc.) — these become your <a href="#day-names">day labels</a></li>
-    </ul>
-
-    <h3 class="subhead">Supported sources</h3>
-    <ul>
-      <li>Norwegian Cruise Line</li>
-      <li>Royal Caribbean</li>
-      <li>Carnival</li>
-      <li>Disney Cruise Line</li>
-      <li>Celebrity Cruises</li>
-      <li>Travel-agency confirmations like Costco Travel that wrap any of the above</li>
-    </ul>
-
-    <div class="example">
-      <span class="label">Example</span>
-      Pasting a Norwegian booking confirmation for a 7-night Caribbean sailing on Norwegian Prima will auto-fill: cruise name "7 Night Cruise from Port Canaveral," ship "Norwegian Prima," dates Apr 5 → Apr 12, 2026, stateroom 9790, confirmation 62260370, and 8 days of itinerary — Port Canaveral, Great Stirrup Cay, Sea Day, Montego Bay, Cayman/George Town, Cozumel, Sea Day, Port Canaveral.
-    </div>
-
-    <div class="callout">
-      <strong>Privacy:</strong> Email text is parsed entirely on your device. Nothing is uploaded to any server.
-    </div>
-
-    <h3 class="subhead">If your email isn't recognized</h3>
-    <p>You'll see a yellow "Couldn't recognize this email" message and a button to set up the cruise manually. Send the email subject line and which fields were missed to <a href="mailto:cruiseflow.app@gmail.com">support</a> and we'll add a parser for it.</p>
+    <div class="callout"><strong>Only seeing hours?</strong> Add the page headed <strong>Daily Schedule</strong>. The front often has venue hours and port information. Those stay separate from activities.</div>
+    <h3 class="subhead">Keep the original photos with the cruise</h3>
+    <p>In the scan, open <strong>Source photos and text → Save photos as bulletin</strong>. This makes the pages available for <a href="#family-sync">Family sync</a> and backups. Saving the activity list for browsing is a separate step.</p>
+    <p>You can also use the camera or gallery icon directly on <strong>Schedule</strong>. Those pages save automatically. Tap <strong>Add back</strong> or <strong>Add page 3</strong> for more, then <strong>Find activities</strong> to read them.</p>
+    <p>The extra page controls are included in version 1.34 (build 71). Earlier builds may look different. If a page is sideways, blurry, or hard to read, try the <a href="#troubleshooting">scan fixes</a>.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
-  <section id="home-screen">
-    <h2>The Home Screen</h2>
-    <p>Home is the central hub. What you see depends on whether you have an active cruise:</p>
+  <section id="activities">
+    <h2>Choose activities and people</h2>
+    <p><strong>Hide past activities</strong> starts on in both <strong>Find activities</strong> and <strong>Activities</strong>. You’ll see what’s still happening and what’s coming up. Clear it to see earlier listings. Your calendar stays intact.</p>
     <ul>
-      <li><strong>Currently sailing</strong> — the active cruise card appears at the top with today's day number, event count, and a quick link to Schedule</li>
-      <li><strong>Trip coming up</strong> — a countdown card ("30 days to go") plus a pre-cruise checklist nudge with your next two overdue or upcoming items</li>
-      <li><strong>Between trips</strong> — past cruises in a horizontal carousel, an "On This Day" memory from a previous trip, aggregate stats, and a "Play Your Story" button to relive your most recent voyage</li>
+      <li><strong>For a few plans</strong>, tap <strong>Select multiple</strong>, choose the rows and assign people together or for each activity. Tap the button showing the count, such as <strong>Add 3 to calendar</strong>.</li>
+      <li><strong>For a whole category</strong>, search for a venue or filter the list, then tap <strong>Add shown</strong>. Check the count first. <strong>Add all</strong> appears on an unfiltered list. Duplicates and rows needing a correction are skipped.</li>
+      <li><strong>For later</strong>, tap <strong>Save all … for browsing</strong> to keep the list offline without adding a plan. Adding a plan also saves the list. Return through <strong>More → Activities</strong>. Bookmark ideas or use <strong>People &amp; details</strong> to adjust a plan.</li>
     </ul>
-    <p>The bottom navigation bar takes you to <strong>Home</strong>, <strong>Schedule</strong>, <strong>Memories</strong>, <strong>Ducks</strong>, and <strong>More</strong>. The More tab houses the pre-cruise checklist, documents, notes, and full Settings.</p>
+    <p>Tap a title to correct a time or venue. An <em>est.</em> end time is an estimate. Check the calendar date for late shows after midnight. Adding an activity to CruiseFlow doesn’t reserve a seat with the cruise line.</p>
+    <h3 class="subhead" id="together">When is everyone free?</h3>
+    <p>Tap <strong>Free together</strong> on Home during the cruise, or <strong>Activities → Together</strong>. Pick the people you want to include. You’ll see shared gaps of at least 15 minutes and activities that fit. An event without attendees blocks time for everyone. Allow time to get there and <a href="#family-sync">sync phones</a> first if plans have changed.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="venue-hours">
+    <h2>Check venue hours and kids’ clubs</h2>
+    <ol class="steps">
+      <li>Include the <strong>Hours of Operation</strong> page when you <a href="#daily-bulletin">scan the Daily</a>. On the Freestyle Daily, look for <strong>Youth &amp; Family</strong> on the cover side.</li>
+      <li>On <strong>Schedule</strong>, choose the date and tap <strong>Venue hours</strong>. Search for a name like <em>Splash Academy</em>. Check each session, including any midday break or late-night hours.</li>
+      <li>For today, tap <strong>Open now</strong> to narrow the list. Turn it off to see later sessions and closed venues. Tap a venue with a source photo to check the printed page.</li>
+    </ol>
+    <p>During the cruise, <strong>Ship Guide</strong> also shows today’s hours when it can match the name to one venue. If a venue has no hours shown, check the printed page. A missing listing doesn’t mean it’s closed.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="ship-time">
+    <h2>Port times and the ship clock</h2>
+    <p>Open <strong>From the Daily</strong> on Home, Schedule or Activities. Depending on the page, you may see the port, arrival, all aboard, departure, temperature, sunrise, sunset and clock changes. Tap <strong>View Daily</strong> to check the original.</p>
+    <p>Use <strong>Review day details</strong> to fill in missing itinerary information. Check all aboard with the ship before you save. Existing entries take priority, so edit the day if a time has changed.</p>
+    <p>When you see <strong>Device time</strong>, check the clock in <strong>More → Trip details → Edit day details</strong>. Set <strong>Ship clock for this cruise</strong> so the activity filter and venue status follow the ship. A printed clock change is a reminder. Adjust the ship clock yourself. The all-aboard countdown needs both the confirmed clock and a confirmed deadline.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
   <section id="schedule">
-    <h2>Daily Schedule</h2>
-    <p>The Schedule tab is where most of your day-to-day planning happens.</p>
-
-    <h3 class="subhead">Navigating between days</h3>
-    <ul>
-      <li>Tap the chevron arrows on either side of the date label to step one day at a time</li>
-      <li>Tap the date itself to open the iOS date picker and jump to any day</li>
-      <li>Swipe left or right anywhere on the page to navigate days</li>
-    </ul>
-
-    <h3 class="subhead">Two viewing modes</h3>
-    <ul>
-      <li><strong>Timeline</strong> (default) — every event for the day in chronological order</li>
-      <li><strong>By Person</strong> — events grouped by family member, with a card for each person showing their day at a glance. Useful when the family splits up</li>
-    </ul>
-
-    <h3 class="subhead">Search and filter</h3>
-    <p>Tap the magnifying-glass icon to search across all events on the current day. You can also filter by category (dining, entertainment, etc.) or by family member.</p>
-
-    <h3 class="subhead">Live status</h3>
-    <p>Events that are happening right now show a pulsing "Happening now" badge. Past events are dimmed; upcoming events are fully bright.</p>
+    <h2>Read your daily schedule</h2>
+    <p>Open <strong>Schedule</strong>. Use the arrows to step through days or tap the date to jump. Choose <strong>Timeline</strong> for the day in order, or <strong>By Person</strong> to see each family member’s plans.</p>
+    <p>In Timeline, tap the magnifying glass to search or filter by person or category. If an event is missing, check the cruise, date and active filters. To browse activities you haven’t added yet, open <a href="#activities">Activities</a>.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
   <section id="events">
-    <h2>Adding &amp; Editing Events</h2>
-
-    <h3 class="subhead">Add a new event</h3>
+    <h2>Add or edit an event</h2>
     <ol class="steps">
-      <li>From Schedule, tap the floating <strong>+</strong> button in the bottom right.</li>
-      <li>Fill in the four tabs: <strong>Basics</strong> (title, category, venue), <strong>Time</strong> (date, start, end, reminder), <strong>Details</strong> (notes, deck, confirmation #), and <strong>People</strong> (which family members are going).</li>
-      <li>Tap <strong>Add Event</strong> to save.</li>
+      <li>On <strong>Schedule</strong>, tap <strong>+</strong>. Under <strong>Basics</strong>, enter a title, category and venue. Choose a suggested venue to fill in its deck.</li>
+      <li>Set the date, start, end and reminder under <strong>Time</strong>. Use <strong>Details</strong> for notes and <strong>People</strong> for attendees.</li>
+      <li>Tap <strong>Add Event</strong>. To change it later, open the event, tap the edit button, make the change and tap <strong>Update</strong>.</li>
     </ol>
-
-    <h3 class="subhead">Edit or delete an event</h3>
-    <ul>
-      <li>Tap an event card to open it. From there: <strong>Edit</strong> (pencil), <strong>Mark complete</strong>, <strong>Add photo</strong>, or <strong>Delete</strong> (trash)</li>
-      <li>Long-press an event card for quick actions like duplicate or share</li>
-    </ul>
-
-    <div class="example">
-      <span class="label">Example</span>
-      To add a 7:30 PM specialty dinner: tap +, type "Le Bistro," pick category Dining, start typing the venue and pick "Le Bistro · Deck 6" from the suggestions, switch to Time, set 7:30 PM – 9:00 PM and a 30-minute reminder, switch to People and tap each adult travelling with you, then Add Event.
-    </div>
-  </section>
-
-  <section id="categories">
-    <h2>Event Categories</h2>
-    <p>Each event has one category that drives its color, icon, and default times.</p>
-
-    <h3 class="subhead">On-ship activities</h3>
-    <ul>
-      <li><strong>Dining</strong> — restaurants, breakfast, brunch, dinner reservations</li>
-      <li><strong>Entertainment</strong> — production shows, comedy, music, headliners</li>
-      <li><strong>Excursion</strong> — shore excursions, port tours</li>
-      <li><strong>Kids Club</strong> — youth programmes, drop-off sessions</li>
-      <li><strong>Reservation</strong> — spa, salon, specialty bars</li>
-      <li><strong>Personal</strong> — gym, pool time, anything else just for you</li>
-      <li><strong>Reminder</strong> — a non-time-anchored to-do for the day</li>
-    </ul>
-
-    <h3 class="subhead">Travel logistics (for pre/post-cruise days)</h3>
-    <ul>
-      <li><strong>Flight</strong> — outbound and return flights</li>
-      <li><strong>Hotel</strong> — pre- or post-cruise hotel nights</li>
-      <li><strong>Transfer</strong> — airport-to-port shuttles, taxis</li>
-      <li><strong>Car Rental</strong> — pickup and drop-off</li>
-      <li><strong>Parking</strong> — port parking reservations</li>
-    </ul>
+    <p>You can also <a href="#daily-bulletin">add an event from a photo</a> or <a href="#shortcuts">use Siri</a>. Check for overlaps before committing to a new plan.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
   <section id="venue-picker">
-    <h2>Ship-Aware Venue Picker</h2>
-    <p>When you tap the <strong>Venue</strong> field on an event, CruiseFlow shows venues for your specific ship organized by category and deck.</p>
-    <ul>
-      <li>Start typing to filter — matches name, category, or deck number</li>
-      <li>Tap a suggestion to select it; the deck number fills in automatically</li>
-      <li>Or tap <strong>Custom venue</strong> at the bottom of the list to type any name CruiseFlow doesn't know about</li>
-    </ul>
-    <p>Thousands of venues are pre-loaded across Norwegian, Royal Caribbean, Carnival, Disney, Celebrity, Princess, MSC, Virgin Voyages, and more. If your ship isn't in the catalog, you can still log every event by typing custom venue names — the rest of the app works the same.</p>
+    <h2>Find a venue or deck</h2>
+    <p>Open <strong>More → Ship Guide</strong> to browse venues by category or deck and mark favorites. The guide works offline. In the event editor, start typing the venue and choose a suggestion, or type your own name.</p>
+    <p>Look for the deck next to the venue on Home, Schedule, By Person and the event itself. On newer versions, even older events can show a deck when the guide finds a single match. If the number is missing or incorrect, edit the event and set <strong>Basics → Deck (optional)</strong> after choosing the venue.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
   <section id="reminders">
-    <h2>In-App Reminders</h2>
-    <p>Choose an event reminder in its Time settings. Reminders appear while CruiseFlow is open and can work offline. This version does not schedule background or lock-screen system notifications; use a separate alarm for a critical departure or all-aboard time.</p>
+    <h2>Reminders and the Lock Screen</h2>
+    <p>Set a reminder under <strong>Time</strong> when you edit an event. In-app reminders work while CruiseFlow is open. Use a separate alarm for a critical departure.</p>
+    <p>During a sailing, tap <strong>Show next on Lock Screen</strong> on Home for the next confirmed plan starting within eight hours. Anyone who sees your Lock Screen may see the venue and attendees. Reopen CruiseFlow when the plan starts or changes to refresh it. Tap <strong>Stop Live Activity</strong> to remove it.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
-  <section id="day-names">
-    <h2>Day Names &amp; Port Labels</h2>
-    <p>Underneath the date on the Schedule view, you'll see a small label like <em>Day 3 · Cozumel, Mexico</em> or <em>Day 5 · Sea Day</em>.</p>
+  <section id="shortcuts">
+    <h2>Ask Siri or use Shortcuts</h2>
+    <p>Open CruiseFlow on iPhone after installing or updating. Choose the cruise and check your family names. Siri uses the trip selected on this phone.</p>
+    <p>Say <strong>“Siri, ask CruiseFlow”</strong>, then try <strong>“What’s my schedule tomorrow?”</strong> or <strong>“Add a wine tasting tomorrow at noon in The Cellars Wine Bar.”</strong> Add “for” followed by names from your family list to choose attendees. Check the time, venue and people before confirming.</p>
+    <p>In Apple Shortcuts, search for <strong>CruiseFlow</strong> to look up plans, check conflicts or manage events. <strong>Run CruiseFlow Request</strong> accepts typed text when dictation isn’t available. iOS may ask you to unlock your phone. If you use another assistant, pass its text to this action in a shortcut. Installing CruiseFlow alone doesn’t give the assistant access to your schedule.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
 
-    <h3 class="subhead">Where they come from</h3>
-    <ul>
-      <li>Auto-filled when you import a cruise from a booking email</li>
-      <li>Or added manually — tap the label to open the rename sheet</li>
-    </ul>
-
-    <h3 class="subhead">Editing one</h3>
+  <section id="family-sync">
+    <h2>Sync two phones and their photos</h2>
+    <p>Use Nearby when you’re together, even with different Apple Accounts, no internet or two separately created schedules. Keep both copies of the cruise.</p>
     <ol class="steps">
-      <li>Tap the day-name label under the date.</li>
-      <li>Type a new label (e.g. "Cozumel (rerouted to Costa Maya)").</li>
-      <li>Tap <strong>Save</strong>.</li>
+      <li>Turn on Wi-Fi and Bluetooth on both iPhones. Open <strong>Schedule → Family sync</strong> on each and check the ship and dates. On a phone with no cruise, choose <strong>Join a nearby cruise</strong> on the welcome screen.</li>
+      <li>Tap <strong>Find nearby phones</strong> on both and allow Local Network access. On one phone, choose the temporary name on the other phone.</li>
+      <li>Compare the six digits. If they match, tap <strong>Codes match · Accept</strong> on the receiving phone, then <strong>Codes match · Start sync</strong> on the inviting phone. Decline unexpected invitations or mismatches.</li>
+      <li>Match nicknames to existing family members. If a change needs a decision, review it and tap <strong>Apply and continue</strong>. Both phones exchange existing plans and photos.</li>
+      <li>Use <strong>View schedule</strong> or <strong>View photos</strong> and keep editing as usual. Saved changes travel both ways. Tap the Family sync bar for progress. Wait for <strong>Up to date</strong> on both phones, then tap <strong>End connection</strong>.</li>
     </ol>
-
-    <p>Empty days inside a cruise show a faint "+ Add day name" affordance in the same spot — tap it to add a label from scratch. Saving with an empty value clears that day's name.</p>
-
-    <div class="callout">
-      <strong>Why this is useful:</strong> ports change. Hurricanes reroute ships, tenders can't dock, ports get swapped. Edit the day name to match what actually happened so your record stays accurate.
-    </div>
-  </section>
-
-  <section id="travel-days">
-    <h2>Pre &amp; Post-Cruise Travel Days</h2>
-    <p>The schedule isn't limited to your sailing dates — you can navigate up to 14 days before the start date and 14 days after the end date to plan flights, hotels, transfers, and return travel.</p>
-    <ul>
-      <li>Day -1 (the day before sailing) shows a "Travel day · Get to the port today, board the ship soon" banner</li>
-      <li>Day +1 (the day after disembarkation) shows a "Return travel · Travel home from the port" banner</li>
-      <li>Use the travel-logistics categories — Flight, Hotel, Transfer, Car Rental, Parking — for these events</li>
-    </ul>
-  </section>
-
-  <section id="checklist">
-    <h2>Pre-Cruise Checklist</h2>
-    <p>The day you create a cruise, CruiseFlow seeds a 15+ item checklist with sensible due dates ("90 days before," "3 days before"). Find it at <span class="path">More → Pre-cruise Checklist</span>.</p>
-
-    <h3 class="subhead">Buckets</h3>
-    <ul>
-      <li><strong>Overdue</strong> — past their due date and not yet checked off (highlighted in red)</li>
-      <li><strong>This week</strong> — due in the next 7 days</li>
-      <li><strong>Next 30 days</strong> — due within the month</li>
-      <li><strong>Completed</strong> — items you've checked off (collapsed by default)</li>
-    </ul>
-
-    <h3 class="subhead">Default items</h3>
-    <p>Includes things like: confirm passport validity, buy travel insurance, reserve specialty dining, book shore excursions, complete online check-in, reserve evening shows, book parking, refill prescriptions, free up phone storage, pack reef-safe sunscreen, notify your bank of travel, get small bills for tips, print boarding passes, and pack carry-on essentials. The list is tailored to your cruise dates and ship.</p>
-
-    <h3 class="subhead">Adding your own items</h3>
-    <ol class="steps">
-      <li>Scroll to the bottom and tap <strong>Add custom item</strong>.</li>
-      <li>Enter a title, optional description, and how many days before sailing it's due.</li>
-      <li>Tap <strong>Add item</strong>.</li>
-    </ol>
-
-    <h3 class="subhead">Home-screen nudge</h3>
-    <p>When a cruise is upcoming (not currently sailing), the Home screen shows a checklist card right under the countdown. It surfaces overdue counts and the next two items so they don't slip through the cracks.</p>
-  </section>
-
-  <section id="documents">
-    <h2>Documents Vault</h2>
-    <p>A place to organize the travel documents you'll need at the pier. Find it at <span class="path">More → Documents</span>.</p>
-
-    <h3 class="subhead">What to keep here</h3>
-    <ul>
-      <li>Passports</li>
-      <li>Boarding passes</li>
-      <li>Hotel and flight confirmations</li>
-      <li>Vaccine cards / health records</li>
-      <li>Travel insurance policies</li>
-      <li>Excursion vouchers</li>
-    </ul>
-
-    <h3 class="subhead">Uploading</h3>
-    <ol class="steps">
-      <li>Tap <strong>Upload a document</strong>.</li>
-      <li>Pick an image or PDF from your photo library or Files app (max 25 MB).</li>
-      <li>Confirm the title, choose a type (Passport, Boarding Pass, etc.), and optionally tag it to a family member.</li>
-      <li>For passports and vaccine cards, you can add an expiration date — within 90 days of expiry, a yellow "Expiring" badge appears on the row.</li>
-    </ol>
-
-    <h3 class="subhead">Auto-grouping</h3>
-    <ul>
-      <li><strong>Required for boarding</strong> — passports, boarding passes (pinned at the top with a red label)</li>
-      <li><strong>Bookings</strong> — flights, hotels, excursions, insurance</li>
-      <li><strong>Health</strong> — vaccine records, medical documents</li>
-      <li><strong>Other</strong> — anything else</li>
-    </ul>
-
-    <h3 class="subhead">Privacy</h3>
-    <p>Documents are stored with the app's data. Optional sync and export features can create additional copies. Use your device passcode and share files only with intended recipients.</p>
-  </section>
-
-  <section id="notes">
-    <h2>Trip Notes</h2>
-    <p>A free-form notes field per cruise. Find it at <span class="path">More → Notes</span> or <span class="path">Settings → Trip details → Notes</span>.</p>
-
-    <h3 class="subhead">What goes here</h3>
-    <ul>
-      <li>Stateroom number</li>
-      <li>Dining time</li>
-      <li>Confirmation numbers</li>
-      <li>Allergies, dietary restrictions, special requests</li>
-      <li>Packing reminders</li>
-      <li>Anything you want to remember for this trip</li>
-    </ul>
-
-    <h3 class="subhead">Auto-population</h3>
-    <p>If you imported your cruise from a booking email, the stateroom, dining time, and confirmation number are filled in automatically.</p>
-
-    <h3 class="subhead">Saving</h3>
-    <p>Notes auto-save when you tap away from the textarea. There's also a <strong>Save</strong> button you can hit explicitly. The header reads "saving…" while a save is in flight and "unsaved" if you have changes that haven't landed yet.</p>
-  </section>
-
-  <section id="family">
-    <h2>Family Members</h2>
-    <p>Family members are global — once you add someone, they're available to assign to events on every cruise. Manage the list at <span class="path">Settings → Family Members</span>.</p>
-
-    <h3 class="subhead">Adding</h3>
-    <ol class="steps">
-      <li>Tap <strong>+ Add member</strong>.</li>
-      <li>Type a name, pick an emoji avatar, and toggle <strong>Child</strong> on or off.</li>
-      <li>Tap <strong>Add</strong>.</li>
-    </ol>
-
-    <h3 class="subhead">Editing</h3>
-    <p>Tap any existing member to rename them or change their emoji. Tap the trash icon to remove someone (their old event tags stay, just without the avatar).</p>
-
-    <h3 class="subhead">Why the Child toggle matters</h3>
-    <ul>
-      <li>The default checklist gains "kids" items (kid passports, formula, favourite stuffed animal) when at least one child is on the trip</li>
-      <li>Reservation and dining suggestions take ages into account where relevant</li>
-    </ul>
-  </section>
-
-  <section id="by-person">
-    <h2>By-Person Schedule View</h2>
-    <p>On the Schedule tab, the toggle next to "Timeline" lets you switch to <strong>By Person</strong>. Each family member gets a card showing:</p>
-    <ul>
-      <li>What they're doing right now</li>
-      <li>What's coming up next</li>
-      <li>How many events they have today</li>
-      <li>Any conflicts (two events overlapping)</li>
-    </ul>
-    <p>Useful when the family splits up — at-a-glance "where is everyone right now?"</p>
-  </section>
-
-  <section id="memories">
-    <h2>Memories &amp; Photos</h2>
-    <p>The Memories tab is your travel journal across every cruise.</p>
-
-    <h3 class="subhead">Adding a photo to an event</h3>
-    <ol class="steps">
-      <li>Tap an event card to open its detail view.</li>
-      <li>Tap the camera icon.</li>
-      <li>Take a photo or pick from your library — multiple per event are fine.</li>
-    </ol>
-
-    <h3 class="subhead">Quick-capture from the schedule</h3>
-    <p>For events happening right now, a "Quick photo capture" button appears at the bottom of the day's timeline. One tap, one photo, attached to the current event.</p>
-
-    <h3 class="subhead">Browsing memories</h3>
-    <ul>
-      <li>Filter by category, date range, family member, or cruise</li>
-      <li>Switch between gallery, list, and map views</li>
-      <li>Tap a photo to open the full-screen lightbox with pinch-to-zoom, pan, and double-tap to fit</li>
-      <li>Use <strong>On This Day</strong> on the home screen to revisit a photo from a previous cruise on the matching calendar day</li>
-    </ul>
-
-    <h3 class="subhead">Cover photos</h3>
-    <p>Inside the lightbox, tap <strong>Set as cover</strong> to make a photo represent that day. The cover shows up on the daily date picker, the cruise carousel, and exported recaps.</p>
-  </section>
-
-  <section id="daily-bulletin">
-    <h2>Daily Bulletin Photos</h2>
-    <p>Most cruise lines slip a printed schedule under your stateroom door each evening — Freestyle Daily, Cruise Compass, FunTimes, Patter, etc. CruiseFlow has a dedicated spot for those.</p>
-    <ol class="steps">
-      <li>On the Schedule tab, look for the <strong>Daily Bulletin</strong> card (just below the date and view-mode toggle).</li>
-      <li>Tap to snap a photo of the front. If there's a back side too, you'll see a "+" to add it.</li>
-      <li>Tap either side to view it full-screen with pinch-to-zoom.</li>
-    </ol>
-    <p>The photo is linked to that specific date, so you can always go back to "what was on the schedule that morning?"</p>
-  </section>
-
-  <section id="recap">
-    <h2>Cruise Recap (Stories)</h2>
-    <p>At the end of a sailing — once you have at least three events with photos — the home screen shows a colorful <strong>Play Your Story</strong> button.</p>
-
-    <h3 class="subhead">How it works</h3>
-    <ul>
-      <li>Auto-builds a full-screen photo story from your events, day by day</li>
-      <li>Each card shows the photo, event title, time, and venue</li>
-      <li>Tap to advance, or let it auto-play (about 5 seconds per card, with a progress bar at the top)</li>
-      <li>Swipe left or right to jump cards manually</li>
-    </ul>
-
-    <h3 class="subhead">Sharing</h3>
-    <p>From within the recap, tap the share icon to send the story as an image or video to Photos, Messages, or any social app.</p>
-  </section>
-
-  <section id="duck-hunt">
-    <h2>Duck Hunt</h2>
-    <p>The cruise rubber-duck tradition, built right into the app. Find it at the <strong>Ducks</strong> tab.</p>
-
-    <h3 class="subhead">Logging a find</h3>
-    <ol class="steps">
-      <li>Tap <strong>+ Log a duck</strong>.</li>
-      <li>Snap a photo of the duck.</li>
-      <li>Add the location (e.g. "Deck 12 pool area").</li>
-      <li>Type the tag message left by the previous cruiser if there is one.</li>
-      <li>Note who hid it (if you can tell from the tag — e.g. "Amy from Dallas, TX").</li>
-      <li>Tap <strong>Save</strong>.</li>
-    </ol>
-
-    <h3 class="subhead">Tracking</h3>
-    <ul>
-      <li>Your ducks appear in a grid on the Ducks tab, newest first</li>
-      <li>Tap a duck to see its full detail with map of where it was found</li>
-      <li>The leaderboard shows family-member finds across all your cruises</li>
-      <li>Badges unlock at milestones (first find, 5 ducks, 10 ducks, etc.)</li>
-    </ul>
-  </section>
-
-  <section id="multi-cruise">
-    <h2>Multiple Cruises</h2>
-    <p>CruiseFlow handles back-to-back voyages and trips spread across years. Each cruise keeps its own events, photos, ducks, notes, checklist, and documents.</p>
-
-    <h3 class="subhead">Adding another cruise</h3>
-    <ul>
-      <li><span class="path">Settings → New cruise</span></li>
-      <li>Or import another booking email — see <a href="#email-import">Importing from a Booking Email</a></li>
-    </ul>
-
-    <h3 class="subhead">Switching between cruises</h3>
-    <ul>
-      <li>Home tab — past and future cruises in the carousel; tap any to make it active</li>
-      <li><span class="path">Settings → Switch cruise</span> — full list, sorted by date</li>
-    </ul>
-
-    <h3 class="subhead">Browsing past trips</h3>
-    <p>When you tap an old cruise from the home carousel, a "You're browsing a past cruise · Back to Home" banner appears at the top so you don't get lost.</p>
-  </section>
-
-  <section id="sync-groups">
-    <h2>iCloud Sync Setup</h2>
-    <p>CruiseFlow uses <strong>sync groups</strong> stored in your iCloud Drive to keep your data in sync across devices. This works just like Baby Tracker — create a group on one device, join it from your other devices, and changes sync automatically.</p>
-
-    <div class="callout">
-      <strong>Before you start:</strong> Make sure all devices are signed into the same iCloud account and have iCloud Drive enabled (Settings → [your name] → iCloud → iCloud Drive).
-    </div>
-
-    <h3 class="subhead">On your first device — create a sync group</h3>
-    <ol class="steps">
-      <li>Open CruiseFlow and go to <strong>Settings</strong>.</li>
-      <li>Scroll to the <strong>Synchronization</strong> section and tap <strong>Sync groups</strong>.</li>
-      <li>Under "Create new group," enter a name (for example, <em>Family Cruise</em>).</li>
-      <li>Tap <strong>Create &amp; Join</strong>. Your device is now syncing to iCloud.</li>
-    </ol>
-
-    <h3 class="subhead">On your other devices — join the group</h3>
-    <ol class="steps">
-      <li>Wait about 30 seconds after creating the group on the first device, so iCloud Drive can propagate the new group.</li>
-      <li>Open CruiseFlow on the second device and go to <strong>Settings → Synchronization → Sync groups</strong>.</li>
-      <li>If you don't see the group right away, tap <strong>Refresh groups</strong>.</li>
-      <li>Find your group in the "Available groups" list and tap <strong>Join</strong>.</li>
-      <li>The device will pull down all data from the group. Repeat on any additional devices.</li>
-    </ol>
-
-    <h3 class="subhead">What syncs</h3>
-    <ul>
-      <li>Cruises and trip details</li>
-      <li>Events with their photos</li>
-      <li>Family members</li>
-      <li>Ducks</li>
-      <li>Pre-cruise checklist items</li>
-      <li>Documents</li>
-      <li>Trip notes and day labels</li>
-    </ul>
-
-    <h3 class="subhead">What doesn't</h3>
-    <ul>
-      <li>App settings (theme) — those stay local per device</li>
-      <li>Daily bulletin photos — local only by design (they're large and ephemeral)</li>
-    </ul>
-
-    <h3 class="subhead">Where is my data stored?</h3>
-    <p>Sync data lives in your private iCloud Drive container under <strong>CruiseFlow</strong>. You can verify usage in <strong>Settings → [your name] → iCloud → Manage Account Storage → CruiseFlow</strong>. Files are not visible in the Files app — they live in the app's private container, which is the recommended Apple pattern for app data.</p>
-
-    <h3 class="subhead">Leaving a sync group</h3>
-    <p>To stop syncing on a particular device, open the Sync Groups sheet and tap <strong>Leave group</strong>. Your local data stays on that device. Other devices in the group continue syncing with each other.</p>
-
-    <h3 class="subhead">Sync troubleshooting</h3>
-    <ul>
-      <li><strong>Group doesn't appear on my second device:</strong> Make sure both devices are signed into the same iCloud account, iCloud Drive is enabled, and you have an internet connection. Tap <strong>Refresh groups</strong> after a minute.</li>
-      <li><strong>Changes aren't syncing:</strong> CruiseFlow merges changes when the app is open. Pull down to refresh, or tap the sync row in Settings to force a sync.</li>
-      <li><strong>"iCloud is not available":</strong> Open the iOS Settings app, tap your name at the top, then iCloud → iCloud Drive, and make sure it's turned on. CruiseFlow must also be in the list of apps allowed to use iCloud Drive.</li>
-      <li><strong>Conflicting edits:</strong> CruiseFlow uses a "last writer wins" merge strategy. The most recent edit on any device is kept.</li>
-    </ul>
+    <div class="callout"><strong>Keep both phones unlocked with CruiseFlow visible.</strong> Switching apps or locking a phone ends the session. Pair again to finish. Already saved changes stay in place.</div>
+    <h3 class="subhead">What your family receives</h3>
+    <p>Nearby shares family profiles, plans, attendees, event notes, photos and captions, day covers, <a href="#daily-bulletin">saved Daily pages</a>, shared day details, ship time and duck finds. Only connect with someone you trust.</p>
+    <p>Documents, checklists, cabin fields, personal reminders, trip notes and the scanned activity list stay out of Nearby. Open the shared Daily on each phone and tap <strong>Find activities</strong> to browse it there.</p>
+    <p>If a phone or photo is missing, see <a href="#troubleshooting">troubleshooting</a>. For a one-time copy, use <a href="#airdrop">AirDrop</a>.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
   <section id="airdrop">
-    <h2>AirDrop Sync Files</h2>
-    <p>If you're cruising with someone on a different Apple ID — say, a friend or extended family member — sync groups won't reach them. AirDrop sync files do.</p>
-
-    <h3 class="subhead">Sending</h3>
+    <h2>Send a copy with AirDrop</h2>
+    <p>Use this when you want to send plans once. For automatic updates in both directions, use <a href="#family-sync">Nearby</a>.</p>
     <ol class="steps">
-      <li>From the home screen, long-press a cruise card.</li>
-      <li>Tap <strong>Share cruise</strong>.</li>
-      <li>Pick the recipient via AirDrop, Messages, or Mail.</li>
+      <li>In <strong>Schedule → Family sync</strong>, check the trip under <strong>AirDrop a copy</strong>. The default shares the schedule, family, attendees and event notes. The optional checkbox adds photos, saved Daily pages, trip notes, onboard details and duck finds.</li>
+      <li>Tap <strong>Send with AirDrop</strong> and choose the other phone. Anyone with the file can read it. Check the recipient before sending.</li>
+      <li>Open the received <strong>.cruiseflow</strong> file in CruiseFlow, or choose <strong>Open a shared file</strong> in Family sync. Check <strong>Merge into</strong> and <strong>Check family matches</strong>. Choose existing people for nicknames, then tap <strong>Merge schedules</strong>.</li>
+      <li>Tap <strong>Send merged schedule back</strong> and merge on the first phone. This returns the schedule only. For photos in both directions, use Nearby.</li>
     </ol>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
 
-    <h3 class="subhead">Receiving</h3>
-    <p>The other person taps the <code>.cruiseflow</code> file. CruiseFlow opens, shows a <strong>Merge preview</strong> screen explaining what will be added, and they tap <strong>Merge</strong> to land it.</p>
+  <section id="family">
+    <h2>Add family members</h2>
+    <p>Go to <strong>More → Settings → Family members</strong>. Choose a name, emoji and color, then tap <strong>Add person</strong>. Mark children so <a href="#together">Free together</a> can skip adult-only suggestions. The family list is shared across your cruises on this device.</p>
+    <p>Use the edit button to change an existing person. If two phones use different names for the same person, match them during <a href="#family-sync">Family sync</a>.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
 
-    <p>Sync files are one-shot snapshots — they don't keep updating. Send a fresh one if plans change.</p>
+  <section id="by-person">
+    <h2>See plans by person</h2>
+    <p>Choose <strong>Schedule → By Person</strong> to see what each person has planned and what’s next. If someone is missing from an event, open it and edit <strong>People</strong>. Sync with the other phone to pick up changes made there.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="sync-groups">
+    <h2>Use iCloud on your own devices</h2>
+    <p>Sync groups are for devices using the same Apple Account with iCloud enabled. Family Sharing alone won’t connect different accounts. Family members can use <a href="#family-sync">Nearby</a> or <a href="#airdrop">AirDrop</a>.</p>
+    <ol class="steps">
+      <li>On your first device, open <strong>More → Settings → Synchronization → Sync groups</strong>. Name the group and tap <strong>Create &amp; Join</strong>.</li>
+      <li>On the other device, open <strong>Sync groups</strong> and tap <strong>Join</strong> beside the same group. If it hasn’t appeared yet, check your internet connection and Apple Account, then tap <strong>Refresh groups</strong>.</li>
+      <li>To stop syncing on a device, open the group in Settings and tap <strong>Leave group</strong>. This keeps your local data.</li>
+    </ol>
+    <p>Changes made offline can sync when you reconnect. Keep a <a href="#backup-restore">separate backup</a> before making major changes. Deletions can sync too.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="getting-started">
+    <h2>Get started</h2>
+    <p>Choose <strong>Plan My Cruise</strong> and enter the ship, sailing dates and family members. If you have a confirmation, tap <strong>Have a booking email?</strong> to <a href="#email-import">import the details</a>. You can also explore a sample trip with <strong>Try a Demo First</strong>.</p>
+    <p>If someone already has the trip, use <strong>Join a nearby cruise</strong> or <strong>Open family schedule</strong> for a shared file. If you’re moving your own data to a new phone, use <a href="#backup-restore">Restore backup</a>.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="email-import">
+    <h2>Import a booking email</h2>
+    <ol class="steps">
+      <li>Copy the text of your booking confirmation, including the itinerary. Open <strong>Have a booking email?</strong> during setup or <strong>Settings → Import from email</strong>.</li>
+      <li>Paste the email and tap <strong>Extract details</strong>. CruiseFlow reads the text on your device.</li>
+      <li>Check the ship, dates, port labels and trip notes before tapping <strong>Add to my trips</strong>. If the format is unfamiliar, choose <strong>Set up cruise manually</strong>.</li>
+    </ol>
+    <p>Recognized formats include Norwegian, Royal Caribbean, Carnival, Disney and Celebrity. A booking email can include private details. Review the notes before sharing a full copy of the trip.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="home-screen">
+    <h2>Find your way around</h2>
+    <p>Before you sail, Home shows the countdown and checklist. On board, check your next plan, day details, <a href="#venue-hours">venue hours</a> and <a href="#together">time together</a>. After the trip, revisit your photos in Memories.</p>
+    <p>The tabs can move to the right on a wide display. Use <strong>More</strong> to open Activities, Family sync, Trip details, Ship Guide, Pre-cruise Checklist, Documents, Notes and Settings.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="day-names">
+    <h2>Change the name of a day</h2>
+    <p>On <strong>Schedule</strong>, tap the port label under the date or <strong>+ Add day name</strong>. Type a new name and tap <strong>Save</strong>. If the ship reroutes, also check <a href="#ship-time">the port times</a>.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="travel-days">
+    <h2>Plan travel days</h2>
+    <p>Schedule can show up to 14 days before and after a cruise. Use the date picker to add flights, hotel stays, transfers, parking or car rentals around the sailing.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="categories">
+    <h2>Event categories</h2>
+    <p>Choose a category in <strong>Basics</strong> so it’s easy to spot an event on the timeline or find it with a filter. Try Dining for dinner, Entertainment for a show or Excursion for a port tour. There are also categories for kids’ clubs, reservations, personal plans, reminders and <a href="#travel-days">travel days</a>.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="checklist">
+    <h2>Pre-cruise checklist</h2>
+    <p>Open <strong>More → Pre-cruise Checklist</strong> to review what’s overdue, coming up or done. Check off tasks like online check-in as you complete them. Upcoming trips also show a checklist on Home.</p>
+    <p>Choose <strong>Add custom item</strong>, enter a title and how many days before sailing it’s due, then tap <strong>Add item</strong>.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="documents">
+    <h2>Save travel documents</h2>
+    <p>In <strong>More → Documents</strong>, tap <strong>Upload a document</strong>. Select an image or PDF up to 25 MB, check its title and type, then tap <strong>Save document</strong>. You can assign it to a family member and enter an expiration date for supported types.</p>
+    <p>Documents are grouped by purpose, including boarding, bookings and health. Keep separate copies of important originals. Family sync and JSON backups leave documents out.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="notes">
+    <h2>Trip notes</h2>
+    <p>Use <strong>More → Notes</strong> for dining arrangements, packing reminders and other details about this cruise. An imported booking may already have filled in some details. Tap <strong>Save</strong> or leave the field to save changes.</p>
+    <p>Nearby keeps trip notes private. A full AirDrop transfer includes them. Event notes travel with the schedule in both methods.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="multi-cruise">
+    <h2>Plan more than one cruise</h2>
+    <p>Use <strong>Settings → New cruise</strong> to set up another sailing. Use <strong>Switch cruise</strong> in Settings to return to a trip. Check the selected ship and dates before scanning a bulletin or running a shortcut.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="memories">
+    <h2>Photos and memories</h2>
+    <p>Open an event and use the camera button to take a picture or choose one from your library. Add a caption or pick a photo as the cover for that day. To share these changes while you edit, start <a href="#family-sync">Family sync</a> first.</p>
+    <p>Visit <strong>Memories</strong> to browse trips, filter your journal, open photos full screen or explore the map. For a printable copy, tap <strong>Export PDF</strong>.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="recap">
+    <h2>Relive your cruise</h2>
+    <p>When a story is available, tap <strong>Play Your Story</strong> on Home to revisit the trip day by day. Tap to advance or let the story play. <strong>Share your story</strong> shares a short text message. For a printable journal, open <strong>Memories → Export PDF</strong>.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="duck-hunt">
+    <h2>Log a duck find</h2>
+    <p>Open <strong>Ducks</strong> and add a find. Include the photo, where you found it, who spotted it and any message on the tag. Tap a find to revisit it, check the family leaderboard or look for new badges. <a href="#family-sync">Nearby</a> shares finds with their photos.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
   <section id="backup-restore">
-    <h2>Backup &amp; Restore</h2>
-    <p>You own your data. <span class="path">Settings → Backup &amp; Restore</span> lets you export everything as a single JSON file and put it back later.</p>
-
-    <h3 class="subhead">Export</h3>
-    <ul>
-      <li>Tap <strong>Export Backup</strong></li>
-      <li>Save the file to Files, iCloud Drive, or share it via any app</li>
-      <li>The export includes every cruise, event, photo, member, duck, document, and setting</li>
-    </ul>
-
-    <h3 class="subhead">Restore</h3>
-    <ul>
-      <li>Either tap <strong>Restore backup</strong> from the welcome screen, or in <span class="path">Settings → Restore from file</span></li>
-      <li>Pick the JSON file from your device</li>
-      <li>Confirm the preview (number of cruises, photos, ducks)</li>
-      <li>Tap <strong>Restore</strong> — existing data is replaced wholesale</li>
-    </ul>
-
-    <div class="callout">
-      <strong>Heads up:</strong> Restoring overwrites everything currently on the device. If you want to keep both, use AirDrop sync files instead, which merge.
-    </div>
+    <h2>Save or restore a backup</h2>
+    <p>For a private copy of your trips, open <strong>More → Settings → Backup &amp; Restore</strong>.</p>
+    <ol class="steps">
+      <li>Tap <strong>Save backup</strong> on iPhone or <strong>Download backup</strong> in a browser.</li>
+      <li>On iPhone, pick a folder in Files and tap <strong>Save</strong>. Choose <strong>On My iPhone</strong> when offline. Check for the new <strong>.json</strong> file there before relying on it.</li>
+    </ol>
+    <p>The file includes cruises, family members, events, photos, saved Daily pages and duck finds. It can contain private notes and pictures. Keep it safe and save travel documents separately.</p>
+    <div class="callout"><strong>Restoring replaces your current cruise data.</strong> To combine plans with a family member, use <a href="#family-sync">Family sync</a>.</div>
+    <p>To restore, save a copy of your current data first. Tap <strong>Restore from backup</strong>, choose the JSON file, check the counts and tap <strong>Replace &amp; Restore</strong> only when you’re ready. On the welcome screen, use <strong>Restore backup</strong>.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
   <section id="themes">
-    <h2>Themes &amp; Appearance</h2>
-    <p><span class="path">Settings → Theme</span> lets you pick:</p>
-    <ul>
-      <li><strong>System</strong> — follows your iOS Light/Dark Mode setting</li>
-      <li><strong>Light</strong> — always light</li>
-      <li><strong>Dark</strong> — always dark</li>
-    </ul>
-    <p>The app respects iOS accessibility settings — Reduce Motion disables decorative animations, Reduce Transparency removes the blurry sticky headers, and dynamic-type scales most labels.</p>
+    <h2>Change the theme</h2>
+    <p>Open <strong>Settings → Theme</strong> and choose Light, Dark or System. System follows the appearance of your device.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
   <section id="offline">
-    <h2>Offline Use</h2>
-    <p>CruiseFlow is built for cruise Wi-Fi reality. Everything works offline:</p>
-    <ul>
-      <li>Plan, edit, and view your schedule</li>
-      <li>Take and view photos</li>
-      <li>Log ducks</li>
-      <li>Edit notes, checklist, documents</li>
-    </ul>
-    <p>iCloud sync queues changes locally and uploads them whenever the device is back online. There's no spinner blocking your work and no "offline mode" to toggle — it just keeps going.</p>
+    <h2>Use CruiseFlow offline</h2>
+    <p>You can plan, scan a Daily on iPhone, check the ship guide, add photos and use Nearby without internet. Before you sail, open the pictures and documents you’ll need to make sure they’re on the device. iCloud transfers and downloading missing originals need a connection.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
   <section id="privacy-data">
-    <h2>Privacy &amp; Data</h2>
-    <ul>
-      <li><strong>No accounts.</strong> CruiseFlow doesn't have a sign-up flow, password, or user database.</li>
-      <li><strong>No tracking.</strong> No analytics SDKs, no advertising IDs, no third-party trackers.</li>
-      <li><strong>No ads.</strong> Ever.</li>
-      <li><strong>Core planning data stays on your device</strong> unless you enable iCloud sync or export/share it.</li>
-      <li><strong>Email parsing happens on-device.</strong> Pasted booking emails never leave the phone.</li>
-    </ul>
-    <p>For the full privacy policy, see <a href="privacy.html">Privacy Policy</a>.</p>
+    <h2>Privacy and your data</h2>
+    <p>You can plan a cruise without creating an account. Booking emails and Daily photos are read on the device. Sync, backups and sharing can create copies elsewhere. Check the recipient and what’s included before sending.</p>
+    <p>To remove the selected trip, use <strong>Settings → Delete this cruise</strong>. Save a backup first. Deleting a trip won’t erase files you already sent or exported. Read our <a href="privacy.html">Privacy Policy</a>.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
   <section id="troubleshooting">
     <h2>Troubleshooting</h2>
-
-    <h3 class="subhead">"Can't import this email" warning</h3>
-    <p>The email format isn't one CruiseFlow recognizes yet. Tap <strong>Set up cruise manually</strong>, then send the email subject line to <a href="mailto:cruiseflow.app@gmail.com">support</a> so we can add a parser.</p>
-
-    <h3 class="subhead">Reminders not appearing</h3>
-    <p>Keep CruiseFlow open and check the event's reminder setting and your confirmed ship-clock setting. This version uses in-app reminders, not background system notifications.</p>
-
-    <h3 class="subhead">Photos taking up too much space</h3>
-    <p>CruiseFlow compresses photos to ~1200px and ~70% JPEG quality on capture. Open the Memories tab, sort by photo count per event, and delete events or individual photos you no longer need. Photos in deleted events are removed from disk immediately.</p>
-
-    <h3 class="subhead">Lost data after a restore</h3>
-    <p>Restore overwrites the device's current data. If you lost something, look for a more recent backup file in Files or iCloud Drive — CruiseFlow doesn't auto-delete old backups.</p>
-
-    <h3 class="subhead">App opens to onboarding even though you have cruises</h3>
-    <p>This usually means the app couldn't read its database (rare — typically after a failed iOS migration). Force-quit and relaunch. If onboarding still appears, tap <strong>Restore backup</strong> on the welcome screen and pick your latest export.</p>
-
-    <h3 class="subhead">Date/time pickers look weird on iOS</h3>
-    <p>Make sure you're on the latest version (More → bottom of the page shows the version and build). Earlier versions had layout issues with side-by-side date pickers on smaller iPhones — these are fixed in current builds.</p>
+    <dl class="faq">
+      <dt>The camera won’t open or the photo is hard to read</dt>
+      <dd>Check camera access for CruiseFlow in iPhone Settings. You can use <strong>Choose photo</strong> instead. A sideways or upside-down page should rotate automatically. If text looks wrong, use <strong>Source photos and text → Rotate / crop</strong> and <strong>Reprocess photos</strong>, or retake the page in even light. For a saved page, open the bulletin’s three-dot menu on Schedule to retake it.</dd>
+      <dt>My scan has no activities</dt>
+      <dd>Check for the timetable headed <strong>Daily Schedule</strong>. Clear <strong>Hide past activities</strong> and any search filters, then check the day and <a href="#ship-time">ship time</a>. If a printed date differs, use the offered date button before adding events, or reopen the scan on the correct day. Existing calendar events stay on their original dates.</dd>
+      <dt>We can’t find each other</dt>
+      <dd>Keep CruiseFlow visible on both phones. Check Wi-Fi, Bluetooth and Local Network access, then tap <strong>Find nearby phones</strong> again on both. Discovery stops after two minutes. If one phone has an older version, try <a href="#airdrop">AirDrop</a>.</dd>
+      <dt>Our schedules match but photos are missing</dt>
+      <dd>Check the originals open on the sending phone. Save scans as <a href="#daily-bulletin">bulletin photos</a> first. If you see <strong>Some photos unavailable</strong>, download missing originals when online, then reconnect. A standard AirDrop schedule omits photos.</dd>
+      <dt>I can’t find my backup</dt>
+      <dd>In Files, search for <strong>cruiseflow-backup</strong>. If you dismissed the file picker, go back to <strong>Save backup</strong>, choose a folder and finish saving. If a picture is unavailable, open it on the phone with a connection first.</dd>
+      <dt>My trips are missing after an update</dt>
+      <dd>Close and reopen CruiseFlow, check the selected cruise and verify the sync group on your own devices. Avoid deleting the app or restoring over existing data while investigating. <a href="#contact">Contact support</a> if your trips still don’t appear.</dd>
+    </dl>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
   <section id="faq">
-    <h2>Frequently Asked Questions</h2>
+    <h2>Frequently asked questions</h2>
     <dl class="faq">
-      <dt>Does CruiseFlow work offline?</dt>
-      <dd>Yes! All your data is stored on your device. You can view your schedule, add photos, and write journal entries without an internet connection — perfect for days at sea.</dd>
-
-      <dt>Is CruiseFlow free?</dt>
-      <dd>Yes — the app is free with no ads and no in-app purchases.</dd>
-
-      <dt>How do I back up my data?</dt>
-      <dd>Go to Settings and tap "Export Backup." This saves all your cruises, events, family members, and photos as a file you can restore later from the same screen.</dd>
-
-      <dt>Can I plan multiple cruises?</dt>
-      <dd>Absolutely. CruiseFlow supports multiple cruises. Switch between them from the home screen or manage them in Settings.</dd>
-
-      <dt>What is the Demo Cruise?</dt>
-      <dd>The demo cruise is a pre-populated sample cruise that lets you explore all of CruiseFlow's features before adding your own trip. You can delete it at any time from Settings.</dd>
-
-      <dt>How do I add family members?</dt>
-      <dd>Go to Settings and tap "Family Members." Add each person with a name, emoji, and color. You can then tag family members on events to see who's doing what.</dd>
-
-      <dt>What is Duck Hunt?</dt>
-      <dd>Hiding and finding rubber ducks is a beloved cruise tradition! The Duck Hunt feature lets you log every duck your family finds, including where you found it and the tag message left by the previous cruiser.</dd>
-
-      <dt>How do I delete my data?</dt>
-      <dd>You can delete individual cruises from Settings, or use "Reset All Data" to start fresh. All data is stored locally on your device and is permanently removed when deleted.</dd>
-
-      <dt>Can I share data between my iPhone and iPad?</dt>
-      <dd>Yes! CruiseFlow uses iCloud sync groups to keep multiple devices in sync. See the <a href="#sync-groups">iCloud Sync Setup</a> section for step-by-step instructions.</dd>
-
-      <dt>Can my family share the same cruise?</dt>
-      <dd>Your own devices signed into the same Apple Account can join the same sync group. Apple Family Sharing does not connect separate Apple Accounts to a CruiseFlow sync group. For family or travel partners using a different Apple Account, use <a href="#airdrop">AirDrop sync files</a> instead.</dd>
-
-      <dt>Does it work on Android?</dt>
-      <dd>Not yet. CruiseFlow currently ships as a Progressive Web App in any modern browser and as a native iOS app. An Android build is on the roadmap.</dd>
-
+      <dt>Do we need to share an Apple Account?</dt>
+      <dd>No. Use <a href="#family-sync">Nearby</a> for a live exchange or <a href="#airdrop">AirDrop</a> for a file. Use <a href="#sync-groups">iCloud sync groups</a> on your own devices.</dd>
+      <dt>Can we keep two schedules we started separately?</dt>
+      <dd>Yes. Connect the existing trips in Family sync. Matching events can combine people and notes. Different showtimes remain separate. Review any conflicting edits and removals before applying them.</dd>
       <dt>What ships are supported?</dt>
-      <dd>The venue catalog includes 95 ships across Norwegian, Royal Caribbean, Carnival, Disney, Celebrity, Princess, MSC, and Virgin Voyages. Ship guides include venue names, deck numbers, categories, and favorites. Even on a ship not in the catalog, you can type any venue name by hand.</dd>
-
-      <dt>What if I cruise with someone on a different iPhone account?</dt>
-      <dd>Use AirDrop sync files — see <a href="#airdrop">AirDrop Sync Files</a>.</dd>
-
-      <dt>Where does my data live?</dt>
-      <dd>On your device. iCloud sync stores a copy in your private iCloud Drive container (visible only to you and CruiseFlow). Backup files live wherever you save them.</dd>
-
-      <dt>I deleted a cruise by accident — can I recover it?</dt>
-      <dd>If you have a recent backup file or iCloud sync turned on, yes. Without either, no — deletes are immediate and permanent.</dd>
-
-      <dt>Can I print or PDF my itinerary?</dt>
-      <dd>Yes — open the cruise on the home screen, tap the share icon, and pick "Save as PDF" or print. The recap player also exports as a video.</dd>
-
-      <dt>How do I change the day name when the ship reroutes?</dt>
-      <dd>On the Schedule tab, tap the "Day N · Port" label under the date and edit it inline. See <a href="#day-names">Day Names &amp; Port Labels</a>.</dd>
-
-      <dt>Will my checklist items sync between phones?</dt>
-      <dd>Yes, if iCloud sync is on. The checklist is part of the cruise and syncs along with everything else.</dd>
+      <dd>The offline directory covers 95 ships across Norwegian, Royal Caribbean, Carnival, Disney, Celebrity, Princess, MSC and Virgin Voyages. You can enter venues by hand for any other ship.</dd>
+      <dt>What can I do in a browser?</dt>
+      <dd>You can plan trips and paste schedule text into <strong>Source photos and text</strong>. Use the iPhone app for automatic photo recognition, Nearby, iCloud sync groups and Siri.</dd>
+      <dt>Can I try the app before booking?</dt>
+      <dd>Yes. Start with the demo cruise. When you’re ready, use <strong>Settings → New cruise</strong> for your own trip.</dd>
+      <dt>Can I recover a deleted trip?</dt>
+      <dd>A backup made before deletion may contain the trip. Restoring replaces current records, so <a href="#backup-restore">save the current data first</a>. Synced devices may have received the deletion.</dd>
     </dl>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
   <section id="requirements">
     <h2>Requirements</h2>
-    <ul>
-      <li>iOS 17.0 or later</li>
-      <li>iPhone or iPad</li>
-      <li>No account or internet connection required for core features</li>
-      <li>iCloud account with iCloud Drive enabled (only required for multi-device sync)</li>
-    </ul>
+    <p>CruiseFlow runs on iPhone and iPad with iOS or iPadOS 17 or later. Core planning works offline without a CruiseFlow account. Use the latest version on both phones for the same camera, page and sharing options. Features can differ between App Store and TestFlight versions.</p>
+    <a class="back" href="#top">Back to help topics</a>
+  </section>
+
+  <section id="contact">
+    <h2>Contact support</h2>
+    <p>Tell us which screen you were on, what you tapped, what happened and the exact error if there was one. Include your phone model, iOS version and CruiseFlow version or build. For a scan issue, mention whether you used the camera or a saved photo.</p>
+    <p>Please leave out booking numbers, travel documents, personal photos and backup files.</p>
+    <a class="contact-link" href="mailto:cruiseflow.app@gmail.com">Email CruiseFlow support</a>
+    <p>cruiseflow.app@gmail.com · We typically respond within 24 hours.</p>
+    <a class="back" href="#top">Back to help topics</a>
   </section>
 
 </main>
-
 <footer>
-  <p><a href="privacy.html">Privacy Policy</a></p>
-  <p style="margin-top: 0.5rem;">&copy; 2026 CruiseFlow. All rights reserved.</p>
+  <p><a href="privacy.html">Privacy Policy</a> · <a href="#top">Back to top</a></p>
+  <p>&copy; 2026 CruiseFlow. All rights reserved.</p>
 </footer>
-
 </body>
 </html>
